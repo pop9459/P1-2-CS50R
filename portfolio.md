@@ -3,8 +3,7 @@
 - Course: Harvard CS50R, *CS50's Introduction to Programming with R* (https://cs50.harvard.edu/r)
 - Code repository: https://github.com/pop9459/P1-2-CS50R
 - This file is one section of the semester 3 personal portfolio. The code of each problem
-  set is put in from this repository when the portfolio PDF is built (the hidden
-  "include" comments below); on GitHub, open the problem-set folders instead.
+  set is included below and is also in the repository.
 - Module book (section 3): "Watch the assigned videos independently ... Assessment considers
   participation, effort and insight, not correctness alone." CS50R is scored at the
   mid-term and at the final.
