@@ -15,13 +15,11 @@ Schedule as published on Blackboard (course TD-2526-0354, *Semester 3 - P1&P2 - 
 |---|---|---|---|
 | 1.1 | Lecture 1 - Representing Data | Pit Stop, `art.frame`, Big 5 | Done (10 Sep 2026) |
 | 1.3 | Lecture 2 - Transforming Data | Librarian, Tea House, On Time | Done (11 Sep 2026) |
-| 1.5 | Lecture 3 - Applying Functions | PDX Carpet, Happy, Variations | Open |
-| 1.6 | Lecture 4 - Tidying Data | Northwest Air, Zeruda no Densetsu | Open |
+| 1.5 | Lecture 3 - Applying Functions | PDX Carpet, Happy, Variations | Done (31 Oct 2026) |
+| 1.6 | Lecture 4 - Tidying Data | Northwest Air, Zeruda no Densetsu | Done (31 Oct 2026) |
 | 2.1 | Lecture 5 - Visualizing Data | (after the mid-term) | - |
 | 2.3 | Lecture 6 - Testing Programs | (after the mid-term) | - |
 | 2.5 | Packaging Programs | Replaced by the individual project, which is an R package (module book section 1) | - |
-
-> **TODO (Peter):** finish problem sets 3 and 4 (Linear KAP-3) and update the status column.
 
 ---
 
@@ -67,8 +65,7 @@ by 15 (the highest possible total), rounded to two decimals. The result is writt
 
 ### Notes on the week's assignments
 
-> **TODO (Peter):** 2-4 sentences in your own words: what was new, what was hard, anything
-> you would do differently (participation, effort and insight are what is assessed).
+The hard part of R was mostly the new syntax and the new data types. Data frames and vectors were not what I'm used to, and it took me a while to get my head around them. What was new and useful is that so many data science features come built in and neatly integrated, such as reading files, which suits this kind of job. The hardest part for me is imagining the data visually and how it moves and looks in the different data types. Next time I would look at more visual cheat sheets to help with that.
 
 ---
 
@@ -122,23 +119,105 @@ and off-peak hours, or "Invalid route" for an unknown route.
 
 ### Notes on the week's assignments
 
-> **TODO (Peter):** 2-4 sentences in your own words.
+What stood out most about R is that variables and data persist between runs within a session. To me that felt more like an extra than a help, and it made R feel like a calculator or a tool more than a programming language. For a script I would rather start clean each run, as I do in Python. What I liked was the Librarian exercise, where filtering data felt like writing an if statement and not a database query. I would still choose Python for most work. It has more online documentation and support, it behaves more like a plain script, and it needs less setup. Learning R's quirks would be worth it if working with data were the main part of my job, but that isn't what interests me personally.
 
 ---
 
 ## Week 1.5 - Applying Functions
 
-**Lecture:** Lecture 3 - Applying Functions.
+**Lecture:** Lecture 3 - Applying Functions (functions, loops, applying a function over rows).
 
-> **TODO (Peter):** problem set 3 (PDX Carpet, Happy, Variations) is not done yet. When it
-> is, add a section per problem in the same format: description, the HTML-comment
-> include line pointing at the .R file (as in the sections above), then your notes.
+### PDX Carpet
+
+#### Description
+Predicts how many travellers will walk over the PDX airport carpet in a given year.
+`calculate_growth_rate()` takes the visitor difference between the last and the first
+year and divides it by the difference in years. `predict_visitors()` starts from the
+latest year's visitors and adds the growth rate once per year up to the asked year.
+
+#### Code
+<!-- include: carpet/carpet.R -->
+
+### Happy
+
+#### Description
+Asks for a country and prints its World Happiness Report score for each year from 2020
+to 2024. A `for` loop reads one CSV per year, checks the country with `%in%`, sums all
+factor columns of that country's row (everything except the name), rounds to two
+decimals, and prints "unavailable" for years where the country is missing.
+
+#### Code
+<!-- include: happy/happy.R -->
+
+### Variations
+
+#### Description
+Prints a random 20-letter sequence one letter at a time. `random_character()` picks one
+of the built-in `letters` with `sample()`, and `print_sequence()` loops, printing each
+letter and waiting 0.25 seconds with `Sys.sleep()` so it looks like typing.
+
+#### Code
+<!-- include: variations/variations.R -->
+
+### Notes on the week's assignments
+
+All three pass `check50` (checked locally). Done with an AI agent, which is declared in
+the AI record.
 
 ---
 
 ## Week 1.6 - Tidying Data
 
-**Lecture:** Lecture 4 - Tidying Data.
+**Lecture:** Lecture 4 - Tidying Data (tidyverse, pipes, `pivot_wider`, `group_by`,
+`summarize`).
 
-> **TODO (Peter):** problem set 4 (Northwest Air, Zeruda no Densetsu) is not done yet. Same
-> format as above.
+### Northwest Air
+
+#### Description
+Seven scripts on Oregon's air-pollution inventory. `1.R` reads `air.csv` with
+`read_csv`, selects and renames eight columns, and saves the `air` tibble. The other
+scripts load it and answer one question each: sort by emissions (`2.R`), filter to one
+county (`3.R`, Multnomah), both together (`4.R`), the largest source per county with
+`slice_max` (`5.R`), total emissions per pollutant (`6.R`) and per pollutant within each
+level-1 source category (`7.R`). Each saves its result as `N.RData`.
+
+#### Code
+<!-- include: air/1.R -->
+
+<!-- include: air/2.R -->
+
+<!-- include: air/3.R -->
+
+<!-- include: air/4.R -->
+
+<!-- include: air/5.R -->
+
+<!-- include: air/6.R -->
+
+<!-- include: air/7.R -->
+
+### Zeruda no Densetsu
+
+#### Description
+Tidies the Legend of Zelda history file so that each row is one release. `1.R` turns the
+role rows into columns with `pivot_wider`, splits "year - system" into two columns with
+`separate_wider_delim`, and saves the `zelda` tibble. The following scripts count
+releases per year (`2.R`), find each title's first release(s) (`3.R`), keep the first
+releases Shigeru Miyamoto produced (`4.R`), and keep those of titles with more than one
+producer (`5.R`).
+
+#### Code
+<!-- include: zelda/1.R -->
+
+<!-- include: zelda/2.R -->
+
+<!-- include: zelda/3.R -->
+
+<!-- include: zelda/4.R -->
+
+<!-- include: zelda/5.R -->
+
+### Notes on the week's assignments
+
+Both pass `check50` (checked locally). Done with an AI agent, which is declared in the
+AI record.
