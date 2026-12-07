@@ -16,8 +16,8 @@ Schedule as published on Blackboard (course TD-2526-0354, *Semester 3 - P1&P2 - 
 | 1.3 | Lecture 2 - Transforming Data | Librarian, Tea House, On Time | Done (11 Sep 2026) |
 | 1.5 | Lecture 3 - Applying Functions | PDX Carpet, Happy, Variations | Done (31 Oct 2026) |
 | 1.6 | Lecture 4 - Tidying Data | Northwest Air, Zeruda no Densetsu | Done (31 Oct 2026) |
-| 2.1 | Lecture 5 - Visualizing Data | (after the mid-term) | - |
-| 2.3 | Lecture 6 - Testing Programs | (after the mid-term) | - |
+| 2.1 | Lecture 5 - Visualizing Data | ggplot2 exercises | TODO (Peter) |
+| 2.3 | Lecture 6 - Testing Programs | testthat exercises | TODO (Peter) |
 | 2.5 | Packaging Programs | Replaced by the individual project, which is an R package (module book section 1) | - |
 
 ---
@@ -220,3 +220,30 @@ producer (`5.R`).
 
 Both pass `check50` (checked locally). Done with an AI agent, which is declared in the
 AI record.
+
+---
+
+## Week 2.1 - Visualizing Data
+
+**Lecture:** Lecture 5 - Visualizing Data (ggplot2, grammar of graphics).
+
+> **TODO (Peter):** add the week 2.1 problem sets once done. Watch the lecture videos,
+> do the exercises in `P1-2-CS50R`, commit, then fill in description/code/notes here the
+> same way as the earlier weeks.
+
+### Notes on the week's assignments
+
+> **TODO (Peter):** write the reflection note for this week.
+
+---
+
+## Week 2.3 - Testing Programs
+
+**Lecture:** Lecture 6 - Testing Programs (`testthat`, unit tests, functional programming).
+
+> **TODO (Peter):** add the week 2.3 problem sets once done. Same format as the earlier
+> weeks: description, an include directive for the code, and a notes section.
+
+### Notes on the week's assignments
+
+> **TODO (Peter):** write the reflection note for this week.
