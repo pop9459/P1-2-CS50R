@@ -16,8 +16,8 @@ Schedule as published on Blackboard (course TD-2526-0354, *Semester 3 - P1&P2 - 
 | 1.3 | Lecture 2 - Transforming Data | Librarian, Tea House, On Time | Done (11 Sep 2026) |
 | 1.5 | Lecture 3 - Applying Functions | PDX Carpet, Happy, Variations | Done (31 Oct 2026) |
 | 1.6 | Lecture 4 - Tidying Data | Northwest Air, Zeruda no Densetsu | Done (31 Oct 2026) |
-| 2.1 | Lecture 5 - Visualizing Data | ggplot2 exercises | TODO (Peter) |
-| 2.3 | Lecture 6 - Testing Programs | testthat exercises | TODO (Peter) |
+| 2.1 | Lecture 5 - Visualizing Data | Parked Out By The Lake, Exploratory Data Analysis | Done (7 Dec 2026) |
+| 2.3 | Lecture 6 - Testing Programs | Measure Twice, Can You Believe in Machines? | Done (7 Dec 2026) |
 | 2.5 | Packaging Programs | Replaced by the individual project, which is an R package (module book section 1) | - |
 
 ---
@@ -227,9 +227,29 @@ AI record.
 
 **Lecture:** Lecture 5 - Visualizing Data (ggplot2, grammar of graphics).
 
-> **TODO (Peter):** add the week 2.1 problem sets once done. Watch the lecture videos,
-> do the exercises in `P1-2-CS50R`, commit, then fill in description/code/notes here the
-> same way as the earlier weeks.
+### Parked Out By The Lake
+
+#### Description
+Reads one lyrics file (Porter Robinson's "Look at the Sky", `robinson.txt`,
+chosen for the punctuation/capitalisation quirks the problem spec calls out),
+lowercases it, strips punctuation with `stringr`, and splits it into words.
+Builds a word/count table, keeps words said more than once, and plots the
+frequency with `ggplot2`, saved as `lyrics.png`.
+
+#### Code
+<!-- include: parked/parked.R -->
+
+### Exploratory Data Analysis
+
+#### Description
+Reuses the seven circuits' pit-stop CSVs from problem set 1 (Pit Stop),
+copied into `eda/data/` so the folder is self-contained, and combines them
+into one data set tagged by race. Compares the ten teams' pit-stop times
+across the season with a boxplot ordered by median stop time
+(`visualization.png`); Red Bull and Ferrari come out fastest, Sauber slowest.
+
+#### Code
+<!-- include: eda/eda.R -->
 
 ### Notes on the week's assignments
 
@@ -241,8 +261,32 @@ AI record.
 
 **Lecture:** Lecture 6 - Testing Programs (`testthat`, unit tests, functional programming).
 
-> **TODO (Peter):** add the week 2.3 problem sets once done. Same format as the earlier
-> weeks: description, an include directive for the code, and a notes section.
+### Measure Twice
+
+#### Description
+Six `testthat` test groups for `stringr::str_length`: plain ASCII strings,
+whitespace/punctuation, a multi-byte emoji (checks it counts as one
+character, not one per byte), the special numeric values `NA`/`NaN`/`Inf`/
+`-Inf`, vectorised input (including an `NA` inside a vector and an empty
+vector), and a data frame column.
+
+#### Code
+<!-- include: measure/test-str_length.R -->
+
+### Can You Believe in Machines?
+
+#### Description
+Picked a small, well-defined problem (Collatz step count: how many
+`n -> n/2` / `n -> 3n+1` steps it takes a positive integer to reach 1),
+wrote `test-believe.R` first (known sequences for 1, 2, 6 and the classic
+27-step-111 case, plus rejecting non-positive, non-integer and non-numeric
+input), then had the AI implement `believe.R` against those tests, declared
+in the AI record.
+
+#### Code
+<!-- include: believe/test-believe.R -->
+
+<!-- include: believe/believe.R -->
 
 ### Notes on the week's assignments
 
